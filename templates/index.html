@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>AI-Coin Change</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Syne:wght@400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+/* ════════════════════════════════════════
+   VARIABLES & RESET
+════════════════════════════════════════ */
+:root {
+  --bg:       #04040d;
+  --surface:  #0b0b1a;
+  --surface2: #111128;
+  --border:   #1e1e38;
+  --border2:  #2a2a50;
+  --cyan:     #00e5ff;
+  --gold:     #fbbf24;
+  --violet:   #8b5cf6;
+  --green:    #10b981;
+  --red:      #ef4444;
+  --text:     #e2e8f0;
+  --muted:    #64748b;
+  --dim:      #334155;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Syne',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;}
+
+/* ════════════════════════════════════════
+   ANIMATED BACKGROUND CANVAS
+════════════════════════════════════════ */
+#bgCanvas{
+  position:fixed;inset:0;z-index:0;
+  pointer-events:none;
+}
+.bg-overlay{
+  position:fixed;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(135deg,
+    rgba(4,4,13,0.85) 0%,
+    rgba(11,11,26,0.80) 50%,
+    rgba(4,4,13,0.88) 100%
+  );
+}
+
+/* ════════════════════════════════════════
+   LAYOUT
+════════════════════════════════════════ */
+.app{position:relative;z-index:2;max-width:1100px;margin:0 auto;padding:0 20px 60px;}
+
+/* ════════════════════════════════════════
+   HEADER
+════════════════════════════════════════ */
+header{
+  padding:32px 0 24px;
+  display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid var(--border);margin-bottom:32px;
+}
+.brand{display:flex;align-items:center;gap:14px;}
+.brand-icon{
+  width:48px;height:48px;border-radius:14px;
+  background:linear-gradient(135deg,#fbbf24,#f59e0b);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Orbitron',monospace;font-size:20px;font-weight:900;color:#1a0500;
+  box-shadow:0 0 20px rgba(251,191,36,0.4);
+}
+.brand-name{font-family:'Orbitron',monospace;font-size:20px;font-weight:700;letter-spacing:0.04em;}
+.brand-name span{color:var(--cyan);}
+.brand-sub{font-size:11px;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-top:2px;}
+
+.nav-tabs{display:flex;gap:4px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:4px;}
+.nav-tab{
+  padding:8px 20px;border-radius:9px;border:none;background:none;
+  font-family:'Syne',sans-serif;font-size:13px;font-weight:600;
+  color:var(--muted);cursor:pointer;transition:all 0.2s;
+}
+.nav-tab.active{background:var(--surface2);color:var(--cyan);border:1px solid var(--border2);}
+.nav-tab:hover:not(.active){color:var(--text);}
+
+/* ════════════════════════════════════════
+   PANELS
+════════════════════════════════════════ */
+.panel{display:none;}
+.panel.active{display:block;animation:fadeIn 0.35s ease;}
+
+/* ════════════════════════════════════════
+   CALCULATOR PANEL
+════════════════════════════════════════ */
+.hero{text-align:center;margin-bottom:36px;}
+.hero h1{
+  font-family:'Orbitron',monospace;
+  font-size:clamp(1.6rem,4vw,2.8rem);
+  font-weight:900;letter-spacing:0.04em;
+  background:linear-gradient(135deg,var(--gold),var(--cyan),var(--violet));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;margin-bottom:10px;
+}
+.hero p{color:var(--muted);font-size:14px;letter-spacing:0.05em;}
+
+/* INPUT CARD */
+.input-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:20px;padding:28px;margin-bottom:24px;
+  box-shadow:0 0 40px rgba(0,229,255,0.03);
+}
+.input-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:18px;}
+.field label{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:7px;display:block;}
+.input-wrap{position:relative;}
+.field-prefix{
+  position:absolute;left:14px;top:50%;transform:translateY(-50%);
+  font-family:'JetBrains Mono',monospace;font-size:16px;font-weight:700;
+  color:var(--gold);pointer-events:none;
+}
+.field input,.field select{
+  width:100%;padding:12px 14px 12px 34px;
+  background:var(--surface2);border:1.5px solid var(--border);
+  border-radius:10px;font-family:'JetBrains Mono',monospace;
+  font-size:18px;font-weight:700;color:var(--text);outline:none;
+  transition:border-color 0.2s,box-shadow 0.2s;
+}
+.field select{padding-left:14px;font-size:14px;cursor:pointer;}
+.field input:focus,.field select:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(0,229,255,0.08);}
+.field input::placeholder{color:var(--border2);font-size:14px;}
+
+/* MODE SELECTOR */
+.mode-row{display:flex;gap:8px;margin-bottom:20px;}
+.mode-btn{
+  flex:1;padding:10px;border-radius:10px;border:1.5px solid var(--border);
+  background:none;font-family:'Syne',sans-serif;font-size:12px;font-weight:700;
+  color:var(--muted);cursor:pointer;transition:all 0.2s;text-align:center;
+}
+.mode-btn:hover{border-color:var(--border2);color:var(--text);}
+.mode-btn.active{border-color:var(--cyan);color:var(--cyan);background:rgba(0,229,255,0.05);}
+.mode-btn .mode-icon{display:block;font-size:18px;margin-bottom:4px;}
+
+/* GENERATE BUTTON */
+.btn-generate{
+  width:100%;padding:16px;
+  background:linear-gradient(135deg,#00b4d8,#00e5ff);
+  border:none;border-radius:12px;
+  font-family:'Orbitron',monospace;font-size:14px;font-weight:700;
+  color:#001a20;letter-spacing:0.08em;cursor:pointer;
+  transition:all 0.2s;position:relative;overflow:hidden;
+  box-shadow:0 0 20px rgba(0,229,255,0.2);
+}
+.btn-generate:hover{transform:translateY(-2px);box-shadow:0 0 32px rgba(0,229,255,0.4);}
+.btn-generate:active{transform:translateY(0);}
+.btn-generate.loading{opacity:0.7;pointer-events:none;}
+
+/* COIN DISPLAY STRIP */
+.coins-strip{
+  display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px;
+  background:var(--surface2);border:1px solid var(--border);
+  border-radius:10px;margin-bottom:20px;align-items:center;
+}
+.coins-strip-label{font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;margin-right:4px;}
+.coin-chip{
+  display:flex;align-items:center;gap:5px;
+  background:var(--surface);border:1px solid var(--border2);
+  border-radius:999px;padding:4px 10px;
+  font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--gold);
+}
+.coin-dot{
+  width:16px;height:16px;border-radius:50%;
+  background:conic-gradient(from 0deg,#92400e,#d97706,#fbbf24,#d97706,#92400e);
+  display:flex;align-items:center;justify-content:center;
+  font-size:6px;font-weight:700;color:#fff;
+}
+
+/* ════════════════════════════════════════
+   RESULTS
+════════════════════════════════════════ */
+#results{display:none;}
+
+.results-header{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:16px;
+}
+.results-title{font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;}
+.results-meta{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--cyan);}
+
+.cards-grid{display:flex;flex-direction:column;gap:12px;}
+
+.combo-card{
+  background:var(--surface);border:1.5px solid var(--border);
+  border-radius:16px;padding:20px;
+  transition:all 0.25s;animation:slideUp 0.35s ease both;
+  position:relative;overflow:hidden;
+}
+.combo-card:hover{border-color:var(--border2);transform:translateX(4px);}
+.combo-card.best{
+  border-color:var(--gold);
+  background:linear-gradient(135deg,rgba(251,191,36,0.05),var(--surface));
+  box-shadow:0 0 24px rgba(251,191,36,0.1);
+}
+.combo-card.best::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 0% 50%,rgba(251,191,36,0.06),transparent 60%);
+  pointer-events:none;
+}
+
+.card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+.card-rank{font-family:'Orbitron',monospace;font-size:22px;font-weight:900;color:var(--dim);}
+.combo-card.best .card-rank{color:var(--gold);}
+
+.best-badge{
+  display:flex;align-items:center;gap:5px;
+  background:rgba(251,191,36,0.12);border:1px solid rgba(251,191,36,0.3);
+  border-radius:999px;padding:4px 12px;
+  font-size:11px;font-weight:700;color:var(--gold);letter-spacing:0.05em;
+}
+.score-badge{
+  background:var(--surface2);border:1px solid var(--border2);
+  border-radius:999px;padding:4px 12px;
+  font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);
+}
+
+.coin-breakdown{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;}
+.coin-item{
+  display:flex;align-items:center;gap:7px;
+  background:var(--surface2);border:1px solid var(--border);
+  border-radius:9px;padding:7px 12px;
+}
+.ci-coin{
+  width:28px;height:28px;border-radius:50%;
+  background:conic-gradient(from 0deg,#92400e,#d97706,#fbbf24,#d97706,#92400e);
+  display:flex;align-items:center;justify-content:center;
+  font-size:8px;font-weight:700;color:#fff;
+  box-shadow:0 2px 6px rgba(251,191,36,0.25);
+  font-family:'JetBrains Mono',monospace;
+}
+.ci-val{font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700;color:var(--text);}
+.ci-count{font-size:11px;color:var(--muted);}
+.ci-total{font-size:11px;color:var(--gold);}
+
+.card-meta{display:flex;align-items:center;gap:16px;font-size:12px;color:var(--muted);}
+.meta-item{display:flex;align-items:center;gap:5px;}
+.meta-dot{width:5px;height:5px;border-radius:50%;}
+
+.score-bar{display:flex;align-items:center;gap:10px;margin-top:10px;}
+.score-track{flex:1;height:3px;background:var(--border);border-radius:2px;overflow:hidden;}
+.score-fill{height:100%;border-radius:2px;transition:width 0.7s ease;}
+
+/* ════════════════════════════════════════
+   HISTORY PANEL
+════════════════════════════════════════ */
+.history-toolbar{
+  display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;
+}
+.history-toolbar h2{font-family:'Orbitron',monospace;font-size:16px;font-weight:700;color:var(--cyan);}
+
+.chart-wrap{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:16px;padding:20px;margin-bottom:20px;
+}
+.chart-title{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:14px;}
+.chart-bars{display:flex;align-items:flex-end;gap:6px;height:80px;}
+.chart-bar-wrap{display:flex;flex-direction:column;align-items:center;gap:4px;flex:1;}
+.chart-bar{
+  width:100%;border-radius:4px 4px 0 0;
+  background:linear-gradient(to top,var(--cyan),rgba(0,229,255,0.3));
+  transition:height 0.5s ease;min-height:2px;
+}
+.chart-bar-label{font-size:9px;color:var(--muted);font-family:'JetBrains Mono',monospace;white-space:nowrap;}
+
+.history-list{display:flex;flex-direction:column;gap:10px;}
+.history-item{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:14px;overflow:hidden;
+  transition:border-color 0.2s;
+}
+.history-item:hover{border-color:var(--border2);}
+
+.history-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 18px;cursor:pointer;
+}
+.h-left{display:flex;align-items:center;gap:12px;}
+.h-amount{font-family:'Orbitron',monospace;font-size:18px;font-weight:700;color:var(--gold);}
+.h-currency{
+  background:rgba(0,229,255,0.08);border:1px solid rgba(0,229,255,0.2);
+  border-radius:6px;padding:3px 8px;font-size:11px;font-weight:700;color:var(--cyan);
+}
+.h-mode{font-size:11px;color:var(--muted);}
+.h-right{display:flex;align-items:center;gap:10px;}
+.h-time{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);}
+.h-toggle{font-size:12px;color:var(--muted);transition:transform 0.2s;}
+.history-item.open .h-toggle{transform:rotate(180deg);}
+
+.history-detail{display:none;padding:0 18px 16px;border-top:1px solid var(--border);}
+.history-item.open .history-detail{display:block;}
+.h-best-label{font-size:11px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:0.08em;margin:12px 0 8px;}
+.h-combo{display:flex;flex-wrap:wrap;gap:6px;}
+.h-coin{
+  background:var(--surface2);border:1px solid var(--border2);
+  border-radius:7px;padding:4px 10px;
+  font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--text);
+}
+
+.empty-state{
+  text-align:center;padding:60px 20px;color:var(--muted);
+}
+.empty-state .empty-icon{font-size:48px;margin-bottom:12px;}
+.empty-state p{font-size:14px;}
+
+/* ════════════════════════════════════════
+   TOAST & MISC
+════════════════════════════════════════ */
+.toast{
+  position:fixed;bottom:24px;right:24px;
+  background:var(--surface);border:1px solid var(--border2);
+  border-radius:12px;padding:12px 20px;
+  font-size:13px;font-weight:600;color:var(--text);
+  box-shadow:0 8px 32px rgba(0,0,0,0.4);z-index:9999;
+  transform:translateY(70px);opacity:0;
+  transition:all 0.3s cubic-bezier(0.34,1.56,0.64,1);
+}
+.toast.show{transform:translateY(0);opacity:1;}
+
+.spinner{
+  display:inline-block;width:16px;height:16px;
+  border:2px solid rgba(0,26,32,0.3);
+  border-top-color:#001a20;border-radius:50%;
+  animation:spin 0.7s linear infinite;vertical-align:middle;margin-right:8px;
+}
+
+@keyframes fadeIn  {from{opacity:0}to{opacity:1}}
+@keyframes slideUp {from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes spin    {to{transform:rotate(360deg)}}
+
+@media(max-width:700px){
+  .input-grid{grid-template-columns:1fr;}
+  .mode-row{flex-wrap:wrap;}
+  header{flex-direction:column;gap:16px;text-align:center;}
+}
+</style>
+</head>
+<body>
+
+<!-- ANIMATED BACKGROUND -->
+<canvas id="bgCanvas"></canvas>
+<div class="bg-overlay"></div>
+
+<div class="app">
+
+  <!-- HEADER -->
+  <header>
+    <div class="brand">
+      <div class="brand-icon">₿</div>
+      <div>
+        <div class="brand-name">AI-Coin<span>Change</span></div>
+        <div class="brand-sub">Intelligent Coin Distribution System</div>
+      </div>
+    </div>
+    <div class="nav-tabs">
+      <button class="nav-tab active" onclick="switchTab('calc')" id="tab-calc">🪙 Calculator</button>
+      <button class="nav-tab" onclick="switchTab('history')" id="tab-history">📋 History</button>
+    </div>
+  </header>
+
+  <!-- CALCULATOR PANEL -->
+  <div class="panel active" id="panel-calc">
+
+    <div class="hero">
+      <h1>Smart Coin Distribution</h1>
+      <p>AI-powered · Multiple combinations · Best recommendation</p>
+    </div>
+
+    <div class="input-card">
+
+      <!-- COIN STRIP -->
+      <div class="coins-strip" id="coin-strip">
+        <span class="coins-strip-label">Coins:</span>
+      </div>
+
+      <!-- INPUTS -->
+      <div class="input-grid">
+        <div class="field">
+          <label>Amount</label>
+          <div class="input-wrap">
+            <span class="field-prefix" id="symbol-prefix">₹</span>
+            <input type="number" id="amount" placeholder="Enter amount" min="0.01" step="0.01"/>
+          </div>
+        </div>
+        <div class="field">
+          <label>Currency</label>
+          <select id="currency" onchange="onCurrencyChange()">
+            <option value="INR">🇮🇳 INR — Indian Rupee</option>
+            <option value="USD">🇺🇸 USD — US Dollar</option>
+            <option value="EUR">🇪🇺 EUR — Euro</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Combinations</label>
+          <select id="num-combo">
+            <option value="5">5 combinations</option>
+            <option value="7">7 combinations</option>
+            <option value="10">10 combinations</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- MODE -->
+      <div class="mode-row">
+        <button class="mode-btn active" onclick="setMode('balanced')" id="mode-balanced">
+          <span class="mode-icon">⚖️</span>Balanced
+        </button>
+        <button class="mode-btn" onclick="setMode('minimum')" id="mode-minimum">
+          <span class="mode-icon">🎯</span>Min Coins
+        </button>
+        <button class="mode-btn" onclick="setMode('high_variety')" id="mode-high_variety">
+          <span class="mode-icon">🌈</span>High Variety
+        </button>
+      </div>
+
+      <button class="btn-generate" onclick="generate()" id="btn-gen">
+        ⚡ GENERATE COIN CHANGE
+      </button>
+    </div>
+
+    <!-- RESULTS -->
+    <div id="results">
+      <div class="results-header">
+        <span class="results-title">All Combinations</span>
+        <span class="results-meta" id="results-meta"></span>
+      </div>
+      <div class="cards-grid" id="cards-grid"></div>
+    </div>
+
+  </div>
+
+  <!-- HISTORY PANEL -->
+  <div class="panel" id="panel-history">
+    <div class="history-toolbar">
+      <h2>📋 Query History</h2>
+      <span style="font-size:12px;color:var(--muted)" id="history-count"></span>
+    </div>
+
+    <!-- Chart -->
+    <div class="chart-wrap" id="chart-wrap" style="display:none">
+      <div class="chart-title">Past 10 Amounts</div>
+      <div class="chart-bars" id="chart-bars"></div>
+    </div>
+
+    <div class="history-list" id="history-list">
+      <div class="empty-state">
+        <div class="empty-icon">🕐</div>
+        <p>No history yet. Generate some coin changes!</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- SOUND EFFECT (subtle coin sound via Web Audio API) -->
+<script>
+// ════════════════════════════════════════
+//  ANIMATED BACKGROUND — Canvas
+// ════════════════════════════════════════
+(function() {
+  const canvas = document.getElementById('bgCanvas');
+  const ctx    = canvas.getContext('2d');
+  let W, H, particles = [], coins = [];
+
+  function resize() {
+    W = canvas.width  = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  // Particles
+  for (let i = 0; i < 60; i++) {
+    particles.push({
+      x: Math.random() * 1920,
+      y: Math.random() * 1080,
+      r: Math.random() * 1.5 + 0.3,
+      vx: (Math.random() - 0.5) * 0.3,
+      vy: (Math.random() - 0.5) * 0.3,
+      color: ['#00e5ff','#8b5cf6','#fbbf24','#10b981'][Math.floor(Math.random()*4)],
+      alpha: Math.random() * 0.5 + 0.1,
+    });
+  }
+
+  // Floating coin symbols
+  const coinSymbols = ['₹','$','€','¢','₿'];
+  for (let i = 0; i < 18; i++) {
+    coins.push({
+      x: Math.random() * 1920,
+      y: Math.random() * 1080 + 1080,
+      symbol: coinSymbols[Math.floor(Math.random() * coinSymbols.length)],
+      size: Math.random() * 18 + 10,
+      speed: Math.random() * 0.4 + 0.1,
+      alpha: Math.random() * 0.25 + 0.05,
+      drift: (Math.random() - 0.5) * 0.4,
+      spin: Math.random() * 0.02,
+      angle: Math.random() * Math.PI * 2,
+    });
+  }
+
+  // Grid lines
+  function drawGrid() {
+    ctx.strokeStyle = 'rgba(30,30,60,0.4)';
+    ctx.lineWidth = 1;
+    const spacing = 60;
+    for (let x = 0; x < W; x += spacing) {
+      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+    }
+    for (let y = 0; y < H; y += spacing) {
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+    }
+  }
+
+  function loop() {
+    ctx.clearRect(0, 0, W, H);
+
+    // Background gradient
+    const grad = ctx.createLinearGradient(0, 0, W, H);
+    grad.addColorStop(0, '#04040d');
+    grad.addColorStop(0.5, '#080818');
+    grad.addColorStop(1, '#04040d');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, W, H);
+
+    drawGrid();
+
+    // Particles
+    for (const p of particles) {
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < 0) p.x = W;
+      if (p.x > W) p.x = 0;
+      if (p.y < 0) p.y = H;
+      if (p.y > H) p.y = 0;
+      ctx.beginPath();
+      ctx.arc(p.x % W, p.y % H, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = p.color + Math.floor(p.alpha * 255).toString(16).padStart(2,'0');
+      ctx.fill();
+    }
+
+    // Floating coins
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    for (const c of coins) {
+      c.y -= c.speed;
+      c.x += c.drift;
+      c.angle += c.spin;
+      if (c.y < -40) {
+        c.y = H + 40;
+        c.x = Math.random() * W;
+      }
+      ctx.save();
+      ctx.globalAlpha = c.alpha;
+      ctx.translate(c.x, c.y);
+      ctx.rotate(c.angle);
+      ctx.font = `${c.size}px 'Orbitron', monospace`;
+      ctx.fillStyle = '#fbbf24';
+      ctx.fillText(c.symbol, 0, 0);
+      ctx.restore();
+    }
+
+    // Glowing orbs
+    const orbs = [
+      {x:0.2*W, y:0.3*H, r:180, col:'rgba(0,229,255,0.04)'},
+      {x:0.8*W, y:0.7*H, r:200, col:'rgba(139,92,246,0.04)'},
+      {x:0.5*W, y:0.9*H, r:150, col:'rgba(251,191,36,0.03)'},
+    ];
+    for (const o of orbs) {
+      const g = ctx.createRadialGradient(o.x,o.y,0,o.x,o.y,o.r);
+      g.addColorStop(0, o.col);
+      g.addColorStop(1, 'transparent');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, W, H);
+    }
+
+    requestAnimationFrame(loop);
+  }
+  loop();
+})();
+
+// ════════════════════════════════════════
+//  COIN SOUND (Web Audio API)
+// ════════════════════════════════════════
+function playCoinSound() {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.frequency.setValueAtTime(880, ctx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(440, ctx.currentTime + 0.1);
+    gain.gain.setValueAtTime(0.15, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.3);
+    osc.start(ctx.currentTime);
+    osc.stop(ctx.currentTime + 0.3);
+  } catch(e) {}
+}
+
+// ════════════════════════════════════════
+//  STATE
+// ════════════════════════════════════════
+const API = 'http://localhost:5000';
+
+const COIN_SETS = {
+  INR: { symbol:'₹', coins:[20,10,5,2,1] },
+  USD: { symbol:'$', coins:[1,0.5,0.25,0.1,0.05,0.01] },
+  EUR: { symbol:'€', coins:[2,1,0.5,0.2,0.1,0.05,0.02,0.01] },
+};
+
+let currentMode = 'balanced';
+let currentSymbol = '₹';
+
+// ════════════════════════════════════════
+//  INIT
+// ════════════════════════════════════════
+function init() {
+  onCurrencyChange();
+}
+
+function onCurrencyChange() {
+  const cur = document.getElementById('currency').value;
+  const data = COIN_SETS[cur];
+  currentSymbol = data.symbol;
+  document.getElementById('symbol-prefix').textContent = data.symbol;
+
+  // Update coin strip
+  const strip = document.getElementById('coin-strip');
+  strip.innerHTML = `<span class="coins-strip-label">Coins:</span>`;
+  data.coins.forEach(c => {
+    strip.innerHTML += `
+      <div class="coin-chip">
+        <div class="coin-dot">${c<=1?'¢':''}</div>
+        ${data.symbol}${c}
+      </div>`;
+  });
+}
+
+function setMode(m) {
+  currentMode = m;
+  document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('mode-' + m).classList.add('active');
+}
+
+function switchTab(t) {
+  document.querySelectorAll('.nav-tab').forEach(x => x.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(x => x.classList.remove('active'));
+  document.getElementById('tab-' + t).classList.add('active');
+  document.getElementById('panel-' + t).classList.add('active');
+  if (t === 'history') loadHistory();
+}
+
+// ════════════════════════════════════════
+//  GENERATE
+// ════════════════════════════════════════
+async function generate() {
+  const amount   = parseFloat(document.getElementById('amount').value);
+  const currency = document.getElementById('currency').value;
+  const numCombo = parseInt(document.getElementById('num-combo').value);
+  const btn      = document.getElementById('btn-gen');
+  const sym      = COIN_SETS[currency].symbol;
+
+  if (!amount || amount <= 0) { showToast('⚠️ Please enter a valid amount'); return; }
+
+  // Loading state
+  btn.classList.add('loading');
+  btn.innerHTML = '<span class="spinner"></span> GENERATING...';
+  document.getElementById('results').style.display = 'none';
+
+  try {
+    const res = await fetch(`${API}/generate`, {
+      method : 'POST',
+      headers: {'Content-Type':'application/json'},
+      body   : JSON.stringify({ amount, currency, mode: currentMode, num_combinations: numCombo }),
+    });
+
+    if (!res.ok) {
+      const err = await res.json();
+      throw new Error(err.error || 'Server error');
+    }
+
+    const data = await res.json();
+    renderResults(data, sym);
+    playCoinSound();
+    showToast(`✅ ${data.solutions.length} combinations generated!`);
+
+  } catch(e) {
+    showToast('❌ ' + e.message);
+    console.error(e);
+  } finally {
+    btn.classList.remove('loading');
+    btn.innerHTML = '⚡ GENERATE COIN CHANGE';
+  }
+}
+
+// ════════════════════════════════════════
+//  RENDER RESULTS
+// ════════════════════════════════════════
+function renderResults(data, sym) {
+  const grid = document.getElementById('cards-grid');
+  const meta = document.getElementById('results-meta');
+  const wrap = document.getElementById('results');
+
+  wrap.style.display = 'block';
+  meta.textContent = `${sym}${data.amount} · ${data.currency} · ${data.mode} mode`;
+  grid.innerHTML = '';
+
+  const scores = data.solutions.map(s => s.score);
+  const maxScore = Math.max(...scores);
+  const minScore = Math.min(...scores);
+
+  data.solutions.forEach((sol, i) => {
+    const isBest = i === 0;
+    const scorePct = maxScore === minScore ? 100
+      : Math.round(((sol.score - minScore) / (maxScore - minScore)) * 100);
+    const fillColor = isBest ? 'var(--gold)' : scorePct > 60 ? 'var(--cyan)' : 'var(--muted)';
+
+    const coinHTML = Object.entries(sol.combination)
+      .sort((a,b) => parseFloat(b[0]) - parseFloat(a[0]))
+      .map(([coin, count]) => `
+        <div class="coin-item">
+          <div class="ci-coin">${parseFloat(coin) >= 1 ? coin : '¢'}</div>
+          <span class="ci-val">${sym}${coin}</span>
+          <span class="ci-count">× ${count}</span>
+          <span class="ci-total">= ${sym}${(parseFloat(coin)*count).toFixed(2)}</span>
+        </div>`).join('');
+
+    const card = document.createElement('div');
+    card.className = 'combo-card' + (isBest ? ' best' : '');
+    card.style.animationDelay = `${i * 0.07}s`;
+    card.innerHTML = `
+      <div class="card-header">
+        <div class="card-rank">#${i+1}</div>
+        ${isBest
+          ? `<div class="best-badge">⭐ BEST CHOICE</div>`
+          : `<div class="score-badge">Score: ${sol.score}</div>`}
+      </div>
+      <div class="coin-breakdown">${coinHTML}</div>
+      <div class="card-meta">
+        <div class="meta-item"><div class="meta-dot" style="background:var(--cyan)"></div>${sol.total_coins} coins</div>
+        <div class="meta-item"><div class="meta-dot" style="background:var(--violet)"></div>${sol.variety} types</div>
+        <div class="meta-item"><div class="meta-dot" style="background:var(--gold)"></div>Max repeat: ${sol.max_repetition}</div>
+      </div>
+      <div class="score-bar">
+        <div class="score-track">
+          <div class="score-fill" style="width:${scorePct}%;background:${fillColor}"></div>
+        </div>
+        <span style="font-size:11px;color:var(--muted);width:32px;font-family:'JetBrains Mono',monospace">${scorePct}%</span>
+      </div>`;
+    grid.appendChild(card);
+  });
+
+  wrap.scrollIntoView({ behavior:'smooth', block:'start' });
+}
+
+// ════════════════════════════════════════
+//  HISTORY
+// ════════════════════════════════════════
+async function loadHistory() {
+  try {
+    const res  = await fetch(`${API}/history`);
+    const data = await res.json();
+    renderHistory(data);
+  } catch(e) {
+    showToast('❌ Could not load history');
+  }
+}
+
+function renderHistory(records) {
+  const list  = document.getElementById('history-list');
+  const count = document.getElementById('history-count');
+  const chartWrap = document.getElementById('chart-wrap');
+
+  count.textContent = `${records.length} records`;
+
+  if (!records.length) {
+    list.innerHTML = `<div class="empty-state"><div class="empty-icon">🕐</div><p>No history yet. Generate some coin changes!</p></div>`;
+    chartWrap.style.display = 'none';
+    return;
+  }
+
+  // Render chart (last 10 amounts)
+  chartWrap.style.display = 'block';
+  const last10 = records.slice(0, 10).reverse();
+  const maxAmt = Math.max(...last10.map(r => r.amount));
+  const barsEl = document.getElementById('chart-bars');
+  barsEl.innerHTML = last10.map(r => {
+    const sym = COIN_SETS[r.currency]?.symbol || '';
+    const h   = Math.max(4, Math.round((r.amount / maxAmt) * 70));
+    return `<div class="chart-bar-wrap">
+      <div class="chart-bar" style="height:${h}px"></div>
+      <div class="chart-bar-label">${sym}${r.amount}</div>
+    </div>`;
+  }).join('');
+
+  // Render list
+  list.innerHTML = records.map((r, i) => {
+    const sym   = COIN_SETS[r.currency]?.symbol || '';
+    const best  = r.best;
+    const coins = Object.entries(best.combination)
+      .sort((a,b) => parseFloat(b[0]) - parseFloat(a[0]))
+      .map(([c,n]) => `<div class="h-coin">${sym}${c} × ${n}</div>`)
+      .join('');
+    const time = r.timestamp.replace('T',' ').replace('Z',' GMT');
+
+    return `
+      <div class="history-item" id="hi-${i}">
+        <div class="history-header" onclick="toggleHistory(${i})">
+          <div class="h-left">
+            <div class="h-amount">${sym}${r.amount}</div>
+            <div class="h-currency">${r.currency}</div>
+            <div class="h-mode">${r.mode || 'balanced'}</div>
+          </div>
+          <div class="h-right">
+            <div class="h-time">${time}</div>
+            <div class="h-toggle">▼</div>
+          </div>
+        </div>
+        <div class="history-detail">
+          <div class="h-best-label">⭐ Best Combination (Score: ${best.score})</div>
+          <div class="h-combo">${coins}</div>
+          <div style="font-size:11px;color:var(--muted);margin-top:10px">
+            ${best.total_coins} coins · ${best.variety} types · Max repeat: ${best.max_repetition}
+          </div>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function toggleHistory(i) {
+  const el = document.getElementById('hi-' + i);
+  el.classList.toggle('open');
+}
+
+// ════════════════════════════════════════
+//  TOAST
+// ════════════════════════════════════════
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// Enter key
+document.getElementById('amount').addEventListener('keydown', e => {
+  if (e.key === 'Enter') generate();
+});
+
+// Init
+init();
+</script>
+</body>
+</html>

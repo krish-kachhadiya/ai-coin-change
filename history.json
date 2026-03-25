@@ -1,0 +1,866 @@
+[
+  {
+    "id": 12,
+    "amount": 100.0,
+    "currency": "EUR",
+    "mode": "high_variety",
+    "solutions": [
+      {
+        "combination": {
+          "0.01": 2308,
+          "0.1": 279,
+          "0.02": 581,
+          "0.05": 204,
+          "1.0": 7,
+          "2.0": 5,
+          "0.5": 6,
+          "0.2": 36
+        },
+        "variety": 8,
+        "total_coins": 3426,
+        "max_repetition": 2308,
+        "score": -7962
+      },
+      {
+        "combination": {
+          "0.1": 149,
+          "0.5": 25,
+          "0.05": 403,
+          "0.2": 55,
+          "0.02": 199,
+          "2.0": 5,
+          "0.01": 2547,
+          "1.0": 2
+        },
+        "variety": 8,
+        "total_coins": 3385,
+        "max_repetition": 2547,
+        "score": -8399
+      },
+      {
+        "combination": {
+          "0.1": 102,
+          "1.0": 4,
+          "0.05": 120,
+          "0.02": 1269,
+          "0.2": 43,
+          "2.0": 4,
+          "0.01": 3482,
+          "0.5": 6
+        },
+        "variety": 8,
+        "total_coins": 5030,
+        "max_repetition": 3482,
+        "score": -11914
+      },
+      {
+        "combination": {
+          "0.02": 1593,
+          "1.0": 7,
+          "0.1": 31,
+          "2.0": 4,
+          "0.2": 24,
+          "0.05": 28,
+          "0.5": 19,
+          "0.01": 3434
+        },
+        "variety": 8,
+        "total_coins": 5140,
+        "max_repetition": 3434,
+        "score": -11928
+      },
+      {
+        "combination": {
+          "0.01": 4855,
+          "0.1": 41,
+          "0.05": 301,
+          "1.0": 2,
+          "2.0": 3,
+          "0.2": 44,
+          "0.02": 250,
+          "0.5": 21
+        },
+        "variety": 8,
+        "total_coins": 5517,
+        "max_repetition": 4855,
+        "score": -15147
+      }
+    ],
+    "best": {
+      "combination": {
+        "0.01": 2308,
+        "0.1": 279,
+        "0.02": 581,
+        "0.05": 204,
+        "1.0": 7,
+        "2.0": 5,
+        "0.5": 6,
+        "0.2": 36
+      },
+      "variety": 8,
+      "total_coins": 3426,
+      "max_repetition": 2308,
+      "score": -7962
+    },
+    "timestamp": "2026-03-25T11:31:26Z"
+  },
+  {
+    "id": 11,
+    "amount": 100.0,
+    "currency": "EUR",
+    "mode": "minimum",
+    "solutions": [
+      {
+        "combination": {
+          "2.0": 50
+        },
+        "variety": 1,
+        "total_coins": 50,
+        "max_repetition": 50,
+        "score": -140
+      }
+    ],
+    "best": {
+      "combination": {
+        "2.0": 50
+      },
+      "variety": 1,
+      "total_coins": 50,
+      "max_repetition": 50,
+      "score": -140
+    },
+    "timestamp": "2026-03-25T11:31:18Z"
+  },
+  {
+    "id": 10,
+    "amount": 100.0,
+    "currency": "EUR",
+    "mode": "balanced",
+    "solutions": [
+      {
+        "combination": {
+          "2.0": 6,
+          "1.0": 41,
+          "0.5": 34,
+          "0.2": 6,
+          "0.1": 128,
+          "0.05": 136,
+          "0.02": 134,
+          "0.01": 652
+        },
+        "variety": 8,
+        "total_coins": 1137,
+        "max_repetition": 652,
+        "score": -2361
+      },
+      {
+        "combination": {
+          "2.0": 25,
+          "1.0": 24,
+          "0.5": 4,
+          "0.2": 18,
+          "0.1": 20,
+          "0.05": 75,
+          "0.02": 344,
+          "0.01": 777
+        },
+        "variety": 8,
+        "total_coins": 1287,
+        "max_repetition": 777,
+        "score": -2761
+      },
+      {
+        "combination": {
+          "2.0": 6,
+          "1.0": 35,
+          "0.5": 28,
+          "0.2": 53,
+          "0.1": 121,
+          "0.05": 100,
+          "0.02": 70,
+          "0.01": 990
+        },
+        "variety": 8,
+        "total_coins": 1403,
+        "max_repetition": 990,
+        "score": -3303
+      },
+      {
+        "combination": {
+          "2.0": 6,
+          "1.0": 24,
+          "0.5": 24,
+          "0.2": 65,
+          "0.1": 139,
+          "0.05": 242,
+          "0.02": 33,
+          "0.01": 1234
+        },
+        "variety": 8,
+        "total_coins": 1767,
+        "max_repetition": 1234,
+        "score": -4155
+      },
+      {
+        "combination": {
+          "2.0": 5,
+          "1.0": 7,
+          "0.5": 11,
+          "0.2": 86,
+          "0.1": 157,
+          "0.05": 420,
+          "0.02": 457,
+          "0.01": 1446
+        },
+        "variety": 8,
+        "total_coins": 2589,
+        "max_repetition": 1446,
+        "score": -5401
+      }
+    ],
+    "best": {
+      "combination": {
+        "2.0": 6,
+        "1.0": 41,
+        "0.5": 34,
+        "0.2": 6,
+        "0.1": 128,
+        "0.05": 136,
+        "0.02": 134,
+        "0.01": 652
+      },
+      "variety": 8,
+      "total_coins": 1137,
+      "max_repetition": 652,
+      "score": -2361
+    },
+    "timestamp": "2026-03-25T11:31:14Z"
+  },
+  {
+    "id": 9,
+    "amount": 100.0,
+    "currency": "USD",
+    "mode": "high_variety",
+    "solutions": [
+      {
+        "combination": {
+          "0.01": 2885,
+          "0.5": 11,
+          "0.25": 118,
+          "0.1": 105,
+          "1.0": 16,
+          "0.05": 193
+        },
+        "variety": 6,
+        "total_coins": 3328,
+        "max_repetition": 2885,
+        "score": -9038
+      },
+      {
+        "combination": {
+          "0.5": 36,
+          "1.0": 22,
+          "0.25": 8,
+          "0.05": 276,
+          "0.1": 139,
+          "0.01": 3030
+        },
+        "variety": 6,
+        "total_coins": 3511,
+        "max_repetition": 3030,
+        "score": -9511
+      },
+      {
+        "combination": {
+          "1.0": 25,
+          "0.01": 4285,
+          "0.1": 16,
+          "0.25": 41,
+          "0.05": 316,
+          "0.5": 9
+        },
+        "variety": 6,
+        "total_coins": 4692,
+        "max_repetition": 4285,
+        "score": -13202
+      },
+      {
+        "combination": {
+          "0.01": 4495,
+          "0.1": 157,
+          "0.05": 262,
+          "0.5": 8,
+          "0.25": 53,
+          "1.0": 9
+        },
+        "variety": 6,
+        "total_coins": 4984,
+        "max_repetition": 4495,
+        "score": -13914
+      },
+      {
+        "combination": {
+          "0.01": 4800,
+          "0.05": 347,
+          "0.25": 75,
+          "1.0": 3,
+          "0.5": 9,
+          "0.1": 84
+        },
+        "variety": 6,
+        "total_coins": 5318,
+        "max_repetition": 4800,
+        "score": -14858
+      }
+    ],
+    "best": {
+      "combination": {
+        "0.01": 2885,
+        "0.5": 11,
+        "0.25": 118,
+        "0.1": 105,
+        "1.0": 16,
+        "0.05": 193
+      },
+      "variety": 6,
+      "total_coins": 3328,
+      "max_repetition": 2885,
+      "score": -9038
+    },
+    "timestamp": "2026-03-25T11:30:52Z"
+  },
+  {
+    "id": 8,
+    "amount": 100.0,
+    "currency": "USD",
+    "mode": "minimum",
+    "solutions": [
+      {
+        "combination": {
+          "1.0": 100
+        },
+        "variety": 1,
+        "total_coins": 100,
+        "max_repetition": 100,
+        "score": -290
+      }
+    ],
+    "best": {
+      "combination": {
+        "1.0": 100
+      },
+      "variety": 1,
+      "total_coins": 100,
+      "max_repetition": 100,
+      "score": -290
+    },
+    "timestamp": "2026-03-25T11:30:44Z"
+  },
+  {
+    "id": 7,
+    "amount": 500.0,
+    "currency": "INR",
+    "mode": "minimum",
+    "solutions": [
+      {
+        "combination": {
+          "20.0": 25
+        },
+        "variety": 1,
+        "total_coins": 25,
+        "max_repetition": 25,
+        "score": -65
+      }
+    ],
+    "best": {
+      "combination": {
+        "20.0": 25
+      },
+      "variety": 1,
+      "total_coins": 25,
+      "max_repetition": 25,
+      "score": -65
+    },
+    "timestamp": "2026-03-25T11:10:05Z"
+  },
+  {
+    "id": 6,
+    "amount": 200.0,
+    "currency": "INR",
+    "mode": "minimum",
+    "solutions": [
+      {
+        "combination": {
+          "20.0": 10
+        },
+        "variety": 1,
+        "total_coins": 10,
+        "max_repetition": 10,
+        "score": -20
+      }
+    ],
+    "best": {
+      "combination": {
+        "20.0": 10
+      },
+      "variety": 1,
+      "total_coins": 10,
+      "max_repetition": 10,
+      "score": -20
+    },
+    "timestamp": "2026-03-25T11:08:59Z"
+  },
+  {
+    "id": 5,
+    "amount": 1000.0,
+    "currency": "EUR",
+    "mode": "high_variety",
+    "solutions": [
+      {
+        "combination": {
+          "1.0": 207,
+          "0.02": 8301,
+          "2.0": 77,
+          "0.05": 2763,
+          "0.5": 102,
+          "0.1": 810,
+          "0.2": 222,
+          "0.01": 15843
+        },
+        "variety": 8,
+        "total_coins": 28325,
+        "max_repetition": 15843,
+        "score": -59931
+      },
+      {
+        "combination": {
+          "0.5": 473,
+          "2.0": 41,
+          "0.1": 1130,
+          "0.2": 782,
+          "0.05": 1256,
+          "1.0": 59,
+          "0.02": 2673,
+          "0.01": 23684
+        },
+        "variety": 8,
+        "total_coins": 30098,
+        "max_repetition": 23684,
+        "score": -77386
+      },
+      {
+        "combination": {
+          "0.2": 738,
+          "1.0": 164,
+          "0.05": 1389,
+          "0.01": 30365,
+          "2.0": 19,
+          "0.5": 196,
+          "0.02": 4685,
+          "0.1": 856
+        },
+        "variety": 8,
+        "total_coins": 38412,
+        "max_repetition": 30365,
+        "score": -99062
+      },
+      {
+        "combination": {
+          "0.01": 30625,
+          "0.02": 13570,
+          "0.5": 342,
+          "0.05": 1927,
+          "0.2": 345,
+          "0.1": 260,
+          "2.0": 21,
+          "1.0": 18
+        },
+        "variety": 8,
+        "total_coins": 47108,
+        "max_repetition": 30625,
+        "score": -108278
+      },
+      {
+        "combination": {
+          "0.5": 222,
+          "0.2": 806,
+          "0.01": 33794,
+          "0.05": 2286,
+          "1.0": 7,
+          "0.1": 481,
+          "0.02": 6323,
+          "2.0": 47
+        },
+        "variety": 8,
+        "total_coins": 43966,
+        "max_repetition": 33794,
+        "score": -111474
+      }
+    ],
+    "best": {
+      "combination": {
+        "1.0": 207,
+        "0.02": 8301,
+        "2.0": 77,
+        "0.05": 2763,
+        "0.5": 102,
+        "0.1": 810,
+        "0.2": 222,
+        "0.01": 15843
+      },
+      "variety": 8,
+      "total_coins": 28325,
+      "max_repetition": 15843,
+      "score": -59931
+    },
+    "timestamp": "2026-03-25T10:29:12Z"
+  },
+  {
+    "id": 4,
+    "amount": 1000.0,
+    "currency": "EUR",
+    "mode": "balanced",
+    "solutions": [
+      {
+        "combination": {
+          "2.0": 217,
+          "1.0": 282,
+          "0.2": 453,
+          "0.5": 149,
+          "0.1": 329,
+          "0.05": 778,
+          "0.02": 53,
+          "0.01": 4604
+        },
+        "variety": 8,
+        "total_coins": 6865,
+        "max_repetition": 4604,
+        "score": -15993
+      },
+      {
+        "combination": {
+          "1.0": 447,
+          "0.5": 15,
+          "2.0": 106,
+          "0.2": 765,
+          "0.1": 540,
+          "0.05": 809,
+          "0.02": 1244,
+          "0.01": 6117
+        },
+        "variety": 8,
+        "total_coins": 10043,
+        "max_repetition": 6117,
+        "score": -22197
+      },
+      {
+        "combination": {
+          "2.0": 84,
+          "0.2": 1859,
+          "0.5": 124,
+          "1.0": 151,
+          "0.1": 883,
+          "0.05": 1060,
+          "0.02": 609,
+          "0.01": 9372
+        },
+        "variety": 8,
+        "total_coins": 14142,
+        "max_repetition": 9372,
+        "score": -32806
+      },
+      {
+        "combination": {
+          "2.0": 140,
+          "1.0": 134,
+          "0.5": 492,
+          "0.2": 778,
+          "0.1": 282,
+          "0.05": 338,
+          "0.02": 2171,
+          "0.01": 9588
+        },
+        "variety": 8,
+        "total_coins": 13923,
+        "max_repetition": 9588,
+        "score": -33019
+      },
+      {
+        "combination": {
+          "2.0": 84,
+          "0.5": 111,
+          "1.0": 157,
+          "0.2": 975,
+          "0.1": 147,
+          "0.05": 3597,
+          "0.02": 2205,
+          "0.01": 18585
+        },
+        "variety": 8,
+        "total_coins": 25861,
+        "max_repetition": 18585,
+        "score": -62951
+      }
+    ],
+    "best": {
+      "combination": {
+        "2.0": 217,
+        "1.0": 282,
+        "0.2": 453,
+        "0.5": 149,
+        "0.1": 329,
+        "0.05": 778,
+        "0.02": 53,
+        "0.01": 4604
+      },
+      "variety": 8,
+      "total_coins": 6865,
+      "max_repetition": 4604,
+      "score": -15993
+    },
+    "timestamp": "2026-03-25T10:28:58Z"
+  },
+  {
+    "id": 3,
+    "amount": 500.0,
+    "currency": "INR",
+    "mode": "high_variety",
+    "solutions": [
+      {
+        "combination": {
+          "1.0": 205,
+          "5.0": 31,
+          "10.0": 11,
+          "2.0": 15
+        },
+        "variety": 4,
+        "total_coins": 262,
+        "max_repetition": 205,
+        "score": -632
+      },
+      {
+        "combination": {
+          "10.0": 13,
+          "2.0": 51,
+          "1.0": 198,
+          "5.0": 14
+        },
+        "variety": 4,
+        "total_coins": 276,
+        "max_repetition": 198,
+        "score": -632
+      },
+      {
+        "combination": {
+          "2.0": 43,
+          "10.0": 11,
+          "5.0": 13,
+          "1.0": 239
+        },
+        "variety": 4,
+        "total_coins": 306,
+        "max_repetition": 239,
+        "score": -744
+      },
+      {
+        "combination": {
+          "5.0": 25,
+          "10.0": 2,
+          "2.0": 48,
+          "1.0": 259
+        },
+        "variety": 4,
+        "total_coins": 334,
+        "max_repetition": 259,
+        "score": -812
+      },
+      {
+        "combination": {
+          "2.0": 68,
+          "1.0": 259,
+          "5.0": 11,
+          "10.0": 5
+        },
+        "variety": 4,
+        "total_coins": 343,
+        "max_repetition": 259,
+        "score": -821
+      }
+    ],
+    "best": {
+      "combination": {
+        "1.0": 205,
+        "5.0": 31,
+        "10.0": 11,
+        "2.0": 15
+      },
+      "variety": 4,
+      "total_coins": 262,
+      "max_repetition": 205,
+      "score": -632
+    },
+    "timestamp": "2026-03-25T10:25:48Z"
+  },
+  {
+    "id": 2,
+    "amount": 10000.0,
+    "currency": "INR",
+    "mode": "high_variety",
+    "solutions": [
+      {
+        "combination": {
+          "5.0": 562,
+          "2.0": 863,
+          "1.0": 4054,
+          "10.0": 141
+        },
+        "variety": 4,
+        "total_coins": 5620,
+        "max_repetition": 4054,
+        "score": -13688
+      },
+      {
+        "combination": {
+          "10.0": 282,
+          "5.0": 392,
+          "1.0": 4252,
+          "2.0": 484
+        },
+        "variety": 4,
+        "total_coins": 5410,
+        "max_repetition": 4252,
+        "score": -13874
+      },
+      {
+        "combination": {
+          "1.0": 4501,
+          "5.0": 443,
+          "10.0": 197,
+          "2.0": 657
+        },
+        "variety": 4,
+        "total_coins": 5798,
+        "max_repetition": 4501,
+        "score": -14760
+      },
+      {
+        "combination": {
+          "2.0": 1309,
+          "5.0": 434,
+          "1.0": 4502,
+          "10.0": 71
+        },
+        "variety": 4,
+        "total_coins": 6316,
+        "max_repetition": 4502,
+        "score": -15280
+      },
+      {
+        "combination": {
+          "2.0": 1318,
+          "5.0": 350,
+          "1.0": 5524,
+          "10.0": 9
+        },
+        "variety": 4,
+        "total_coins": 7201,
+        "max_repetition": 5524,
+        "score": -18209
+      }
+    ],
+    "best": {
+      "combination": {
+        "5.0": 562,
+        "2.0": 863,
+        "1.0": 4054,
+        "10.0": 141
+      },
+      "variety": 4,
+      "total_coins": 5620,
+      "max_repetition": 4054,
+      "score": -13688
+    },
+    "timestamp": "2026-03-25T10:25:35Z"
+  },
+  {
+    "id": 1,
+    "amount": 500.0,
+    "currency": "INR",
+    "mode": "balanced",
+    "solutions": [
+      {
+        "combination": {
+          "5.0": 52,
+          "10.0": 12,
+          "2.0": 28,
+          "1.0": 64
+        },
+        "variety": 4,
+        "total_coins": 156,
+        "max_repetition": 64,
+        "score": -244
+      },
+      {
+        "combination": {
+          "5.0": 50,
+          "10.0": 12,
+          "2.0": 16,
+          "1.0": 98
+        },
+        "variety": 4,
+        "total_coins": 176,
+        "max_repetition": 98,
+        "score": -332
+      },
+      {
+        "combination": {
+          "5.0": 36,
+          "10.0": 17,
+          "2.0": 6,
+          "1.0": 138
+        },
+        "variety": 4,
+        "total_coins": 197,
+        "max_repetition": 138,
+        "score": -433
+      },
+      {
+        "combination": {
+          "5.0": 34,
+          "10.0": 4,
+          "2.0": 72,
+          "1.0": 146
+        },
+        "variety": 4,
+        "total_coins": 256,
+        "max_repetition": 146,
+        "score": -508
+      },
+      {
+        "combination": {
+          "5.0": 9,
+          "10.0": 6,
+          "2.0": 95,
+          "1.0": 205
+        },
+        "variety": 4,
+        "total_coins": 315,
+        "max_repetition": 205,
+        "score": -685
+      }
+    ],
+    "best": {
+      "combination": {
+        "5.0": 52,
+        "10.0": 12,
+        "2.0": 28,
+        "1.0": 64
+      },
+      "variety": 4,
+      "total_coins": 156,
+      "max_repetition": 64,
+      "score": -244
+    },
+    "timestamp": "2026-03-25T10:23:04Z"
+  }
+]

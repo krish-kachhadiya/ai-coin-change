@@ -1,0 +1,90 @@
+/* 1. IMPORT HUMAN-CENTRIC FONT */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap');
+
+:root {
+    --accent-cyan: #00f2ff;
+    --bg-dark: #0d1117;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    /* 2. MINIMAL FONT CHANGES */
+    font-family: 'Outfit', sans-serif; 
+    font-size: 16px; /* Base size for better readability */
+    color: #ffffff;
+    background-color: var(--bg-dark);
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* 3. MINIMALISTIC LIVE BACKGROUND */
+/* Subtly moving glow that feels like a 'digital mint' */
+body::before, body::after {
+    content: "";
+    position: fixed;
+    width: 50vw;
+    height: 50vw;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0, 242, 255, 0.04) 0%, transparent 70%);
+    z-index: -1;
+    pointer-events: none;
+}
+
+body::before {
+    top: -10%;
+    left: -10%;
+    animation: float 20s infinite alternate ease-in-out;
+}
+
+body::after {
+    bottom: -10%;
+    right: -10%;
+    animation: float 25s infinite alternate-reverse ease-in-out;
+}
+
+@keyframes float {
+    from { transform: translate(0, 0) scale(1); }
+    to { transform: translate(10vw, 10vh) scale(1.1); }
+}
+
+/* 4. FONT SIZE REFINEMENTS */
+h1 {
+    font-size: 2.2rem; /* Slightly larger, premium look */
+    font-weight: 600;
+    letter-spacing: -0.5px;
+    margin-bottom: 4px;
+}
+
+p {
+    font-size: 0.95rem;
+    opacity: 0.7;
+    font-weight: 300;
+}
+
+label, .label {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+input, select, button {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1rem;
+}
+
+#generate-btn {
+    font-weight: 600;
+    letter-spacing: 1px;
+    font-size: 1.1rem;
+}
+
+/* Ensure your existing layout containers remain 'Glassy' */
+.coin-display-card, .input-grid, .mode-selector {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+}
